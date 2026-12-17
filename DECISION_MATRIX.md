@@ -1,14 +1,15 @@
-# Decision Matrix (initial hypotheses; replace with measured evidence)
+# Decision matrix (evidence-led; provisional)
 
-| Component/check | Initial choice | Why | Evidence required |
+| Component | Choice | Why | Evidence / status |
 |---|---|---|---|
-| Tax arithmetic | Rule | Exact arithmetic, deterministic, auditable | Official calculator comparison |
-| Plain-language tax extraction | Hybrid | LLM may extract facts; validation layer asks when ambiguous | 50 prompts, parse accuracy |
-| Tax rule updates | Reviewed compiled rules | Change rules as data, then validate | Update time and regression tests |
-| Required schema/columns | Rule | Exact contract check is cheap | Corruption injection metrics |
-| Date ordering / coordinate bounds | Rule | Explicit invariants | Recall and false-positive rate |
-| Distribution shifts / null spikes | Statistical | Batch-level patterns need baselines | Clean vs corrupted batch metrics |
-| Semantic text contradictions | LLM-assisted | Contextual language may exceed simple rules | Human-labelled sample and cost |
-| PII in text | Rule/NER first; LLM excluded | Privacy and predictable pattern detection | Recall, precision, privacy review |
-| Hybrid routing | Hybrid | Run cheap checks broadly; reserve expensive review for flagged samples | End-to-end throughput and cost |
+| Tax arithmetic | Rules | Exact, deterministic, auditable arithmetic | Local tests pass; official 30-case validation pending |
+| Plain-language extraction | Hybrid: parser first, Gemini fallback | Structured fields should be extracted cheaply; ambiguity must trigger clarification | Parser examples generated; parser coverage/accuracy needs human-labelled evaluation |
+| Tax query-time comparator | LLM | Useful comparison for natural-language interpretation/explanation, not authority for arithmetic | Gemini integration present; live benchmark pending |
+| Compiled tax rules | LLM-assisted + validated declarative interpreter | One-time conversion with review; safe execution avoids arbitrary generated code | JSON schema validation present; legal review and change-time benchmark pending |
+| NYC schema and impossible values | Rules | Low-cost, explainable checks | Synthetic tests; real data profiling pending |
+| Batch anomalies/null spikes | Statistical/ML | Distribution shifts are batch-level patterns | Synthetic evaluation only; clean baseline and real data pending |
+| Semantic complaint/descriptor conflicts | LLM review of selected redacted rows | Contextual judgement may help where deterministic mapping is brittle | Gemini adapter present; API and labelled evaluation pending |
+| PII in free text | Rules/PII scanner | High-recall pattern scan; avoid sending raw PII to external model | Regex redaction implemented; false-positive/negative audit pending |
+| Production pipeline | Hybrid | Rules on every row, statistics per batch, LLM only for selected ambiguous alerts | Design only; end-to-end real-data cost/latency pending |
 
+No choice is labelled a measured winner until the required independent benchmark has been run. The assignment's scale target (50M rows/day, 120 customers) is a design projection, not an observed measurement.

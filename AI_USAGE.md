@@ -1,20 +1,8 @@
-# AI Usage Note
+# AI usage disclosure
 
-This project was prepared with assistance from ChatGPT as a coding and explanation assistant.
+AI assistance was used to inspect the starter scaffold, suggest code structure, draft documentation, and improve Python implementation. The developer must review and understand every submitted line, as required by the assignment.
 
-## Intended use
-- Convert the assignment brief into a project plan and repository structure.
-- Draft starter Python modules, tests and documentation.
-- Explain algorithms and help debug test failures.
-
-## Human review required
-- Verify every tax provision against the official sources specified in the assignment.
-- Review all generated code and understand each function before submission.
-- Run tests and record actual results; do not copy placeholder metrics as findings.
-- Validate detector labels and alerts against the raw NYC 311 dataset.
-
-## Example of an issue to investigate
-The initial tax implementation is intentionally marked incomplete: it does not yet implement the complete HRA eligibility formula, all deduction conditions, surcharge/marginal relief, or official-calculator validation. This is documented rather than presenting an unverified result as correct.
-
-## API keys
-No credentials are included. If Gemini is enabled, provide `GEMINI_API_KEY` through the local environment and never commit `.env`.
+- Gemini integration is provided through the official `google-genai` Python SDK and the `GEMINI_API_KEY` environment variable. No API key is included in this repository.
+- Live Gemini calls were not executed in the current build environment; no model accuracy, latency or cost is claimed.
+- Example of an AI/tool limitation caught during review: generated test inputs do not constitute independently verified expected tax values. The expected tax columns are intentionally left blank until checked against the official Income Tax Department calculator. Likewise, synthetic NYC-like data is not evidence about the real 2023 NYC dataset.
+- Secrets must be stored in environment variables and never committed. Review/redact personal information before sending any records to an external LLM.
