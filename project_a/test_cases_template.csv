@@ -1,1 +1,1 @@
-case_id,description,gross_salary,regime,financial_year,expected_tax,source_checked,notes
+case_id,financial_year,regime,gross_salary,age,section_80c,section_80ccd_1b,expected_total_tax,official_calculator_tax,official_evidence_url,notes

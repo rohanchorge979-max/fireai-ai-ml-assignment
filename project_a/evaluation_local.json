@@ -1,0 +1,9 @@
+{
+  "case_count": 200,
+  "calculations_completed": 200,
+  "plain_language_examples": 50,
+  "plain_language_parsed": 40,
+  "elapsed_seconds": 0.001353,
+  "official_calculator_cases_completed": 0,
+  "warning": "Successful execution is not evidence of tax accuracy. Expected tax values require independent official validation."
+}

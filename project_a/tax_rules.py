@@ -1,31 +1,18 @@
-"""Tax rule configuration. Verify all values against official Finance Acts before submission."""
+"""Rule tables for resident individuals below 60; salary-only, normal-rate income.
+Amounts are INR. Verify against Finance Acts before production use.
+"""
 from dataclasses import dataclass
-
 @dataclass(frozen=True)
 class RegimeRules:
     slabs: tuple
     standard_deduction: int
     rebate_limit_income: int
     rebate_max: int
-    cess_rate: float = 0.04
-
-# FY 2024-25 (AY 2025-26), individual below 60; salaried standard deduction.
-# Old regime basic slab configuration; special-rate income is excluded by assignment scope.
-FY24_25_OLD = RegimeRules(
-    slabs=((250000, 0.00), (500000, 0.05), (1000000, 0.20), (float("inf"), 0.30)),
-    standard_deduction=50000, rebate_limit_income=500000, rebate_max=12500
-)
-FY24_25_NEW = RegimeRules(
-    slabs=((300000, 0.00), (600000, 0.05), (900000, 0.10),
-           (1200000, 0.15), (1500000, 0.20), (float("inf"), 0.30)),
-    standard_deduction=75000, rebate_limit_income=700000, rebate_max=25000
-)
-
-# FY 2025-26 (AY 2026-27), new regime. The assignment specifically asks to apply
-# Finance Act 2025 new-regime slabs/rebate/related changes in Task 5.
-FY25_26_NEW = RegimeRules(
-    slabs=((400000, 0.00), (800000, 0.05), (1200000, 0.10),
-           (1600000, 0.15), (2000000, 0.20), (2400000, 0.25),
-           (float("inf"), 0.30)),
-    standard_deduction=75000, rebate_limit_income=1200000, rebate_max=60000
-)
+    cess_rate: float=0.04
+    surcharge_thresholds: tuple=()
+    surcharge_rates: tuple=()
+    surcharge_cap: float=0.37
+FY24_25_OLD=RegimeRules(((250000,0),(500000,.05),(1000000,.20),(float('inf'),.30)),50000,500000,12500,surcharge_thresholds=(5000000,10000000,20000000,50000000),surcharge_rates=(.10,.15,.25,.37))
+FY24_25_NEW=RegimeRules(((300000,0),(700000,.05),(1000000,.10),(1200000,.15),(1500000,.20),(float('inf'),.30)),75000,700000,25000,surcharge_thresholds=(5000000,10000000,20000000,50000000),surcharge_rates=(.10,.15,.25,.25),surcharge_cap=.25)
+FY25_26_OLD=FY24_25_OLD
+FY25_26_NEW=RegimeRules(((400000,0),(800000,.05),(1200000,.10),(1600000,.15),(2000000,.20),(2400000,.25),(float('inf'),.30)),75000,1200000,60000,surcharge_thresholds=(5000000,10000000,20000000,50000000),surcharge_rates=(.10,.15,.25,.25),surcharge_cap=.25)

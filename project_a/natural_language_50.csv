@@ -1,0 +1,51 @@
+example_id,text,expected_status,expected_gross_salary
+NL01,"My annual gross salary is Rs 500,000 for FY 2025-26. Calculate under the new regime.",parsed,500000
+NL02,"FY 2024-25, old regime please. Salary INR 600,000 yearly.",parsed,600000
+NL03,"Meri yearly salary Rs 700,000 hai, new tax regime mein tax batao (FY 2025-26).",parsed,700000
+NL04,"I earn ₹800,000 per annum. Which regime is better for FY 2024-25?",parsed,800000
+NL05,"Monthly salary Rs 75,000; annualise it for FY 2025-26.",parsed,900000
+NL06,"Salary is 1,000,000 pa; not sure whether HRA is exempt.",clarification_required,
+NL07,"My CTC is Rs 1,100,000; is that the same as gross taxable salary?",clarification_required,
+NL08,"FY 2025-26 salary Rs 1,200,000, but I also have capital gains.",clarification_required,
+NL09,"I get Rs 1,300,000 yearly and pay 80C investments; how much tax?",parsed,1300000
+NL10,"Rs 1,400,000 monthly or yearly? I am not sure; calculate tax.",clarification_required,
+NL11,"My annual gross salary is Rs 1,500,000 for FY 2025-26. Calculate under the new regime.",parsed,1500000
+NL12,"FY 2024-25, old regime please. Salary INR 1,600,000 yearly.",parsed,1600000
+NL13,"Meri yearly salary Rs 1,700,000 hai, new tax regime mein tax batao (FY 2025-26).",parsed,1700000
+NL14,"I earn ₹1,800,000 per annum. Which regime is better for FY 2024-25?",parsed,1800000
+NL15,"Monthly salary Rs 158,333; annualise it for FY 2025-26.",parsed,1900000
+NL16,"Salary is 2,000,000 pa; not sure whether HRA is exempt.",clarification_required,
+NL17,"My CTC is Rs 2,100,000; is that the same as gross taxable salary?",clarification_required,
+NL18,"FY 2025-26 salary Rs 2,200,000, but I also have capital gains.",clarification_required,
+NL19,"I get Rs 2,300,000 yearly and pay 80C investments; how much tax?",parsed,2300000
+NL20,"Rs 2,400,000 monthly or yearly? I am not sure; calculate tax.",clarification_required,
+NL21,"My annual gross salary is Rs 2,500,000 for FY 2025-26. Calculate under the new regime.",parsed,2500000
+NL22,"FY 2024-25, old regime please. Salary INR 2,600,000 yearly.",parsed,2600000
+NL23,"Meri yearly salary Rs 2,700,000 hai, new tax regime mein tax batao (FY 2025-26).",parsed,2700000
+NL24,"I earn ₹2,800,000 per annum. Which regime is better for FY 2024-25?",parsed,2800000
+NL25,"Monthly salary Rs 241,666; annualise it for FY 2025-26.",parsed,2900000
+NL26,"Salary is 3,000,000 pa; not sure whether HRA is exempt.",clarification_required,
+NL27,"My CTC is Rs 3,100,000; is that the same as gross taxable salary?",clarification_required,
+NL28,"FY 2025-26 salary Rs 3,200,000, but I also have capital gains.",clarification_required,
+NL29,"I get Rs 3,300,000 yearly and pay 80C investments; how much tax?",parsed,3300000
+NL30,"Rs 3,400,000 monthly or yearly? I am not sure; calculate tax.",clarification_required,
+NL31,"My annual gross salary is Rs 3,500,000 for FY 2025-26. Calculate under the new regime.",parsed,3500000
+NL32,"FY 2024-25, old regime please. Salary INR 3,600,000 yearly.",parsed,3600000
+NL33,"Meri yearly salary Rs 3,700,000 hai, new tax regime mein tax batao (FY 2025-26).",parsed,3700000
+NL34,"I earn ₹3,800,000 per annum. Which regime is better for FY 2024-25?",parsed,3800000
+NL35,"Monthly salary Rs 325,000; annualise it for FY 2025-26.",parsed,3900000
+NL36,"Salary is 4,000,000 pa; not sure whether HRA is exempt.",clarification_required,
+NL37,"My CTC is Rs 4,100,000; is that the same as gross taxable salary?",clarification_required,
+NL38,"FY 2025-26 salary Rs 4,200,000, but I also have capital gains.",clarification_required,
+NL39,"I get Rs 4,300,000 yearly and pay 80C investments; how much tax?",parsed,4300000
+NL40,"Rs 4,400,000 monthly or yearly? I am not sure; calculate tax.",clarification_required,
+NL41,"My annual gross salary is Rs 4,500,000 for FY 2025-26. Calculate under the new regime.",parsed,4500000
+NL42,"FY 2024-25, old regime please. Salary INR 4,600,000 yearly.",parsed,4600000
+NL43,"Meri yearly salary Rs 4,700,000 hai, new tax regime mein tax batao (FY 2025-26).",parsed,4700000
+NL44,"I earn ₹4,800,000 per annum. Which regime is better for FY 2024-25?",parsed,4800000
+NL45,"Monthly salary Rs 408,333; annualise it for FY 2025-26.",parsed,4900000
+NL46,"Salary is 5,000,000 pa; not sure whether HRA is exempt.",clarification_required,
+NL47,"My CTC is Rs 5,100,000; is that the same as gross taxable salary?",clarification_required,
+NL48,"FY 2025-26 salary Rs 5,200,000, but I also have capital gains.",clarification_required,
+NL49,"I get Rs 5,300,000 yearly and pay 80C investments; how much tax?",parsed,5300000
+NL50,"Rs 5,400,000 monthly or yearly? I am not sure; calculate tax.",clarification_required,
