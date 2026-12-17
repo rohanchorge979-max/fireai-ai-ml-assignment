@@ -1,11 +1,3 @@
-# NYC 311 2023 raw-data profile
+# NYC 311 calendar-year 2023 profile
 
-Dataset URL/version: PENDING
-Rows after date filter: PENDING
-Columns: PENDING
-Null-rate findings: PENDING
-Duplicate findings: PENDING
-Date anomalies: PENDING
-Coordinate anomalies: PENDING
-Category/text anomalies: PENDING
-Examples (redacted): PENDING
+Run `python -m project_b.data_loader` only after installing dependencies, then profile the downloaded file with `python -c` or the profile helper. Record the exact download timestamp, API query, returned row count, columns, data types, null percentages and duplicate count. Do not substitute synthetic demo data for source data.

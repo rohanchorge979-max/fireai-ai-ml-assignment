@@ -1,23 +1,10 @@
 import pandas as pd
-from project_b.corruption_injector import inject, PROBLEM_TYPES
-from project_b.detectors import rule_detector, statistical_detector, hybrid_detector
-
+from .corruption_injector import inject,PROBLEM_TYPES
+from .detectors import rule_detector,statistical_detector,hybrid_detector
 def main():
-    sample = pd.DataFrame({
-        "Created Date": ["2023-01-01 10:00:00", "2023-01-02 10:00:00"],
-        "Closed Date": ["2023-01-02 10:00:00", "2023-01-01 09:00:00"],
-        "Agency": ["NYPD", None], "Complaint Type": ["Noise", "Heat"],
-        "Descriptor": ["Loud music", "No heat"], "Status": ["Closed", "Closed"],
-        "Latitude": [40.7, 40.8], "Longitude": [-73.9, -73.8],
-        "Incident Zip": ["10001", "10002"], "Borough": ["MANHATTAN", "BROOKLYN"],
-        "Resolution Description": ["Closed after inspection", "No further action"]
-    })
-    corrupted, labels = inject(sample, "personal_data_in_text", rate=.5)
-    print("Problem types defined:", len(PROBLEM_TYPES))
-    print("Synthetic labelled corrupt rows:", int(labels.sum()))
-    print("Rule alerts:", len(rule_detector(corrupted)))
-    print("Statistical alerts:", len(statistical_detector(corrupted)))
-    print("Hybrid keys:", list(hybrid_detector(corrupted)))
-
-if __name__ == "__main__":
-    main()
+ sample=pd.DataFrame({'Created Date':[(pd.Timestamp('2023-01-01')+pd.Timedelta(days=i)).strftime('%Y-%m-%d 10:00:00') for i in range(20)],'Closed Date':[(pd.Timestamp('2023-01-01')+pd.Timedelta(days=i)).strftime('%Y-%m-%d 11:00:00') for i in range(20)],'Agency':['NYPD']*20,'Complaint Type':['Noise']*20,'Descriptor':['Loud music']*20,'Status':['Closed']*20,'Latitude':[40.7]*20,'Longitude':[-73.9]*20,'Incident Zip':['10001']*20,'Borough':['MANHATTAN']*20,'Resolution Description':[f'Closed after inspection case {i}' for i in range(20)]})
+ print('Corruption categories:',len(PROBLEM_TYPES))
+ for p in PROBLEM_TYPES:
+  corrupted,labels=inject(sample,p,rate=.1);print(p,'labelled rows=',int(labels.sum()),'rule alerts=',len(rule_detector(corrupted)),'stat alerts=',len(statistical_detector(corrupted)))
+ print('Hybrid pipeline:',list(hybrid_detector(corrupted)))
+if __name__=='__main__':main()
